@@ -75,15 +75,22 @@
 
     .subtitle, .closing-line {
       margin: 0;
-      max-width: 410px;
       font-size: clamp(15px, 4.2vw, 17px);
       line-height: 1.4;
     }
 
-    .subtitle { color: var(--soft-text); font-weight: 650; }
-    .closing-line { color: #51405c; font-weight: 650; text-wrap: balance; }
+    .subtitle {
+      width: min(calc(100% + 20px), 430px);
+      color: var(--soft-text);
+      font-size: clamp(13.5px, 4.1vw, 17px);
+      font-weight: 650;
+      letter-spacing: -0.012em;
+      text-wrap: balance;
+    }
+    .closing-line { max-width: 410px; color: #51405c; font-weight: 650; text-wrap: balance; }
 
     .scene {
+      position: relative;
       width: min(100%, 410px);
       aspect-ratio: 21 / 22;
       border: 1px solid rgba(246, 211, 180, 0.28);
@@ -94,6 +101,45 @@
     }
 
     .scene svg { display: block; width: 100%; height: 100%; }
+
+    .cub-control {
+      position: absolute;
+      inset: 46.5% 24% 26%;
+      padding: 0;
+      border: 0;
+      border-radius: 20px;
+      background: transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cub-control:focus-visible { outline: 2px solid #ffdfaa; outline-offset: 2px; }
+
+    .dream-status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .cub-hop { transform-box: view-box; transform-origin: 0 35px; }
+    .is-dreaming .cub-hop {
+      animation: cub-hop 1.2s ease-in-out var(--hop-delay, 0ms) infinite;
+    }
+    .cub-happy, .is-dreaming .cub-rest { display: none; }
+    .is-dreaming .cub-happy { display: inline; }
+
+    .fish-dream {
+      opacity: 0;
+      pointer-events: none;
+      transform-box: view-box;
+      transform-origin: 306px 211px;
+      transform: scale(0.8);
+      transition: opacity 200ms ease, transform 280ms ease;
+    }
+    .is-dreaming .fish-dream { opacity: 1; transform: scale(1); }
 
     .clouds { animation: cloud-drift 16s ease-in-out infinite alternate; }
     .star { animation: twinkle 6s ease-in-out infinite; }
@@ -120,6 +166,11 @@
     @keyframes tilt-head { 0%, 28%, 100% { transform: rotate(0deg); } 58%, 75% { transform: rotate(3deg); } }
     @keyframes lean-in { 0%, 20%, 100% { transform: rotate(0deg); } 46%, 66% { transform: rotate(-5deg); } }
     @keyframes blink { 0%, 44%, 48%, 100% { transform: scaleY(1); } 46% { transform: scaleY(0.09); } }
+    @keyframes cub-hop {
+      0%, 40%, 72%, 100% { transform: translateY(0); }
+      20% { transform: translateY(-7px) rotate(var(--hop-tilt, -4deg)); }
+      56% { transform: translateY(-4px); }
+    }
 
     @media (max-height: 740px) {
       .story-card { gap: 12px; padding-top: 16px; padding-bottom: 18px; }
@@ -128,8 +179,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .story-card, .scene * { animation: none; }
-      .back-link { transition: none; }
+      .story-card, .scene *, .is-dreaming .cub-hop { animation: none; }
+      .back-link, .fish-dream { transition: none; }
     }
   </style>
 </head>
@@ -192,6 +243,10 @@
               <stop offset=".56" stop-color="#f2eef3" />
               <stop offset="1" stop-color="#bcc1db" />
             </linearGradient>
+            <linearGradient id="dream-fish-color" x1="15%" y1="8%" x2="73%" y2="96%">
+              <stop stop-color="#f8856e" />
+              <stop offset="1" stop-color="#bf3856" />
+            </linearGradient>
             <pattern id="far-windows" width="27" height="26" patternUnits="userSpaceOnUse">
               <path d="M6 6h3v6H6z M18 17h3v6h-3z" fill="#f1b681" opacity=".43" />
               <path d="M18 6h3v6h-3z" fill="#a9a8d2" opacity=".31" />
@@ -209,6 +264,10 @@
               <ellipse cx="21" cy="7" rx="5" ry="3" fill="#e8b5b6" opacity=".68" />
               <ellipse cy="9" rx="13" ry="9.5" fill="#fff9f0" />
               <path d="M-5 4Q0 1 5 4Q6 6 1 9Q-2 10 -5 6Z" fill="#3c3249" />
+            </g>
+            <g id="cub-grin">
+              <path d="M-8 11Q0 15 8 11Q7 21 0 21Q-7 21-8 11Z" fill="#604354" />
+              <path d="M-4 18Q0 15 5 17Q2 21-4 18Z" fill="#df9da6" />
             </g>
           </defs>
 
@@ -356,43 +415,65 @@
 
             <!-- The three cubs sit between his forearms and his chest. -->
             <g transform="translate(145 252) rotate(-11)">
-              <path d="M-19 12Q-34 25-25 44Q-21 55 0 56Q24 55 26 37Q30 21 18 13Z"
-                    fill="url(#cub-fur)" stroke="#51475d" stroke-width="2.2" />
-              <path d="M-25 28Q-35 28-33 39Q-32 47-23 44 M13 30Q21 30 20 40"
-                    fill="url(#cub-fur)" stroke="#696079" stroke-width="1.8" />
-              <g class="curious-cub">
-                <use href="#cub-head-form" />
-                <path d="M-19 -4q5-5 10 0 M10 -4q5-5 10-1" fill="none" stroke="#4c3f55" stroke-width="2.2" />
-                <path d="M-7 12Q1 17 8 10Q7 19 0 19Q-6 19-7 12Z" fill="#604354" />
-                <path d="M-3 17q4-4 8-1q-4 4-8 1Z" fill="#d99eaa" />
+              <g class="cub-hop" style="--hop-delay: 75ms;">
+                <path d="M-19 12Q-34 25-25 44Q-21 55 0 56Q24 55 26 37Q30 21 18 13Z"
+                      fill="url(#cub-fur)" stroke="#51475d" stroke-width="2.2" />
+                <path d="M-25 28Q-35 28-33 39Q-32 47-23 44 M13 30Q21 30 20 40"
+                      fill="url(#cub-fur)" stroke="#696079" stroke-width="1.8" />
+                <g class="curious-cub">
+                  <use href="#cub-head-form" />
+                  <path d="M-19 -4q5-5 10 0 M10 -4q5-5 10-1" fill="none" stroke="#4c3f55" stroke-width="2.2" />
+                  <g class="cub-rest">
+                    <path d="M-7 12Q1 17 8 10Q7 19 0 19Q-6 19-7 12Z" fill="#604354" />
+                    <path d="M-3 17q4-4 8-1q-4 4-8 1Z" fill="#d99eaa" />
+                  </g>
+                  <use class="cub-happy" href="#cub-grin" />
+                </g>
               </g>
             </g>
 
             <g transform="translate(270 253) rotate(12)">
-              <path d="M-18 13Q-28 19-29 32Q-30 48-10 54Q20 61 28 39Q31 24 17 13Z"
-                    fill="url(#cub-fur)" stroke="#51475d" stroke-width="2.2" />
-              <path d="M-17 29Q-18 38-9 43 M13 33Q25 32 24 40Q22 48 14 48"
-                    fill="url(#cub-fur)" stroke="#696079" stroke-width="1.8" />
-              <use href="#cub-head-form" />
-              <path d="M-19 -4q5 6 11 1 M10 -3q5 5 10-1 M-6 12q6 7 12 0"
-                    fill="none" stroke="#59465b" stroke-width="2.05" />
+              <g class="cub-hop" style="--hop-delay: 150ms; --hop-tilt: 5deg;">
+                <path d="M-18 13Q-28 19-29 32Q-30 48-10 54Q20 61 28 39Q31 24 17 13Z"
+                      fill="url(#cub-fur)" stroke="#51475d" stroke-width="2.2" />
+                <path d="M-17 29Q-18 38-9 43 M13 33Q25 32 24 40Q22 48 14 48"
+                      fill="url(#cub-fur)" stroke="#696079" stroke-width="1.8" />
+                <use href="#cub-head-form" />
+                <path class="cub-rest" d="M-19 -4q5 6 11 1 M10 -3q5 5 10-1 M-6 12q6 7 12 0"
+                      fill="none" stroke="#59465b" stroke-width="2.05" />
+                <g class="cub-happy">
+                  <ellipse cx="-10" cy="-6" rx="3.1" ry="4.2" fill="#46394e" />
+                  <ellipse cx="14" cy="-6" rx="3.1" ry="4.2" fill="#46394e" />
+                  <circle cx="-9.4" cy="-7.5" r="1" fill="#fffbf3" />
+                  <circle cx="14.6" cy="-7.5" r="1" fill="#fffbf3" />
+                  <path d="M-6 11q7 6 14-1q-4 9-10 7q-3-1-4-6Z" fill="#604354" />
+                </g>
+              </g>
             </g>
 
             <g transform="translate(208 248) scale(1.07)">
-              <path d="M-21 12Q-32 25-25 46Q-19 58 1 59Q24 58 28 43Q33 24 20 13Z"
-                    fill="url(#cub-fur)" stroke="#51475d" stroke-width="2.2" />
-              <ellipse cy="39" rx="17" ry="14" fill="#fff9f0" opacity=".67" />
-              <path d="M-21 28Q-32 26-31 36Q-29 45-19 44Q-14 43-15 38
-                       M21 29Q31 25 31 35Q29 43 21 43Q16 42 17 37"
-                    fill="url(#cub-fur)" stroke="#696079" stroke-width="1.8" />
-              <use href="#cub-head-form" />
-              <g class="eyes cub-eyes" fill="#46394e">
-                <ellipse cx="-11" cy="-5" rx="3.2" ry="4.3" />
-                <ellipse cx="12" cy="-5" rx="3.2" ry="4.3" />
-                <circle cx="-10.4" cy="-6.5" r="1" fill="#fff6e7" />
-                <circle cx="12.6" cy="-6.5" r="1" fill="#fff6e7" />
+              <g class="cub-hop" style="--hop-tilt: 2deg;">
+                <path d="M-21 12Q-32 25-25 46Q-19 58 1 59Q24 58 28 43Q33 24 20 13Z"
+                      fill="url(#cub-fur)" stroke="#51475d" stroke-width="2.2" />
+                <ellipse cy="39" rx="17" ry="14" fill="#fff9f0" opacity=".67" />
+                <path d="M-21 28Q-32 26-31 36Q-29 45-19 44Q-14 43-15 38
+                         M21 29Q31 25 31 35Q29 43 21 43Q16 42 17 37"
+                      fill="url(#cub-fur)" stroke="#696079" stroke-width="1.8" />
+                <use href="#cub-head-form" />
+                <g class="cub-rest">
+                  <g class="eyes cub-eyes" fill="#46394e">
+                    <ellipse cx="-11" cy="-5" rx="3.2" ry="4.3" />
+                    <ellipse cx="12" cy="-5" rx="3.2" ry="4.3" />
+                    <circle cx="-10.4" cy="-6.5" r="1" fill="#fff6e7" />
+                    <circle cx="12.6" cy="-6.5" r="1" fill="#fff6e7" />
+                  </g>
+                  <path d="M0 9v3q-4 5-8 1 M0 12q4 5 8 0" fill="none" stroke="#705568" stroke-width="1.8" />
+                </g>
+                <g class="cub-happy">
+                  <path d="M-19 -4q5-7 11 0 M8 -4q6-7 11 0" fill="none" stroke="#4c3f55" stroke-width="2.2" />
+                  <use href="#cub-grin" />
+                </g>
               </g>
-              <path d="M0 9v3q-4 5-8 1 M0 12q4 5 8 0" fill="none" stroke="#705568" stroke-width="1.8" />
             </g>
 
             <!-- The sleeves and paws overlap the cubs to show the embrace. -->
@@ -427,11 +508,61 @@
               <circle cx="-4" cy="11" r="1.5" fill="#cba379" stroke="none" />
             </g>
           </g>
+
+          <g class="fish-dream" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="297" cy="222" r="3.3" fill="#fff0db" stroke="#77607a" stroke-width="1.4" />
+            <circle cx="307" cy="211" r="5.3" fill="#fff0db" stroke="#77607a" stroke-width="1.6" />
+            <path d="M317 193C304 193 297 184 300 174C294 164 302 153 313 151
+                     C315 141 328 136 338 140C347 131 364 132 371 140
+                     C384 136 396 144 397 154C408 160 409 172 401 181
+                     C400 194 386 200 374 196C363 204 350 204 340 197C330 201 321 198 317 193Z"
+                  fill="#fff2dd" stroke="#77607a" stroke-width="2" />
+            <path d="M304 175q0 12 15 15q7 6 21 3q17 10 34-1q17 2 23-9"
+                  fill="none" stroke="#dfbdd0" stroke-width="2" />
+
+            <!-- A little red fish in their shared thought bubble. -->
+            <path d="M366 168q10-2 19-10q2 6-1 12q3 6 0 12q-9-6-18-8Z
+                     M337 160q6-11 16-9l6 9"
+                  fill="#da5b60" stroke="#a34d5f" stroke-width="1.6" />
+            <path d="M321 170C330 157 349 153 364 161Q372 165 375 170
+                     Q370 181 353 184Q332 186 321 174Q318 172 321 170Z"
+                  fill="url(#dream-fish-color)" stroke="#a34d5f" stroke-width="2" />
+            <path d="M338 163q5 7 0 15 M349 166q5 2 1 6 M357 163q4 2 1 5 M359 171q4 2 0 5"
+                  fill="none" stroke="#a23e5a" stroke-width="1.6" />
+            <path d="M326 176q9 5 19 3 M374 170l8-4" fill="none" stroke="#ffba9b" stroke-width="1.5" />
+            <circle cx="330" cy="168" r="2.3" fill="#513045" />
+            <circle cx="329.5" cy="167.3" r=".7" fill="#fff3dc" />
+            <path d="M316 159v8m-4-4h8 M389 183v8m-4-4h8" fill="none" stroke="#d39075" stroke-width="1.5" />
+          </g>
         </svg>
+        <button class="cub-control" type="button" aria-label="Узнать, о чём мечтают медвежата" hidden></button>
+        <span class="dream-status" role="status"></span>
       </div>
 
       <p class="closing-line">Медвежатки теперь в безопасности. Они будут жить у Трофима Петровича, опустошая его запасы красной рыбки.</p>
     </article>
   </main>
+  <script>
+    (function () {
+      "use strict";
+
+      const control = document.querySelector(".cub-control");
+      const scene = control.closest(".scene");
+      const status = scene.querySelector(".dream-status");
+      let dreamTimer;
+
+      control.addEventListener("click", () => {
+        scene.classList.add("is-dreaming");
+        status.textContent = "Медвежата радуются и мечтают о красной рыбке.";
+        window.clearTimeout(dreamTimer);
+        dreamTimer = window.setTimeout(() => {
+          scene.classList.remove("is-dreaming");
+          status.textContent = "";
+        }, 3600);
+      });
+
+      control.hidden = false;
+    })();
+  </script>
 </body>
 </html>
