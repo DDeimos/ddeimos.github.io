@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Сказочная открытка о Трофиме Петровиче Гризликове и трёх полярных медвежатах над ночным городом." />
+  <title>Трофим Петрович Гризликов</title>
+  <style>
+    :root {
+      --text: #30283b;
+      --soft-text: #584b61;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100svh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: clamp(10px, 4vw, 18px);
+      background:
+        radial-gradient(ellipse at 78% 15%, rgba(112, 100, 160, 0.35), transparent 46%),
+        radial-gradient(ellipse at 22% 92%, rgba(162, 98, 112, 0.26), transparent 54%),
+        linear-gradient(155deg, #151729, #2f2b47 60%, #574352);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .app { width: min(100%, 480px); }
+
+    .story-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 22px clamp(12px, 4vw, 20px) 24px;
+      border: 1px solid rgba(255, 246, 234, 0.65);
+      border-radius: 34px;
+      background: linear-gradient(180deg, #fff9ec, #e8dce6);
+      box-shadow: 0 24px 70px rgba(11, 9, 29, 0.45);
+      text-align: center;
+      animation: card-in 360ms ease both;
+    }
+
+    .top-nav { width: 100%; display: flex; justify-content: flex-start; }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      color: #514363;
+      background: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 8px 18px rgba(60, 43, 72, 0.12);
+      font-size: 15px;
+      font-weight: 850;
+      text-decoration: none;
+      transition: transform 150ms ease, background 150ms ease;
+    }
+
+    .back-link:hover { background: #fffdf5; }
+    .back-link:active { transform: scale(0.97); }
+    .back-link:focus-visible { outline: 3px solid #71558a; outline-offset: 4px; }
+
+    h1 {
+      margin: 0;
+      max-width: 390px;
+      font-size: clamp(27px, 7.8vw, 41px);
+      line-height: 1.06;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+
+    .subtitle, .closing-line {
+      margin: 0;
+      max-width: 410px;
+      font-size: clamp(15px, 4.2vw, 17px);
+      line-height: 1.4;
+    }
+
+    .subtitle { color: var(--soft-text); font-weight: 650; }
+    .closing-line { color: #51405c; font-weight: 650; text-wrap: balance; }
+
+    .scene {
+      width: min(100%, 410px);
+      aspect-ratio: 21 / 22;
+      border: 1px solid rgba(246, 211, 180, 0.28);
+      border-radius: 30px;
+      overflow: hidden;
+      background: #27213b;
+      box-shadow: 0 14px 30px rgba(46, 31, 62, 0.27);
+    }
+
+    .scene svg { display: block; width: 100%; height: 100%; }
+
+    .clouds { animation: cloud-drift 16s ease-in-out infinite alternate; }
+    .star { animation: twinkle 6s ease-in-out infinite; }
+    .star-delayed { animation-delay: -3s; }
+
+    .upper-body, .grizzly-head, .curious-cub { transform-box: view-box; }
+    .upper-body { transform-origin: 210px 320px; animation: breathe 5.6s ease-in-out infinite; }
+    .grizzly-head { transform-origin: 212px 164px; animation: tilt-head 10s ease-in-out infinite; }
+    .curious-cub { transform-origin: 0 15px; animation: lean-in 7s ease-in-out infinite; }
+    .eyes {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: blink 8s ease-in-out infinite;
+    }
+    .cub-eyes { animation-delay: -3.2s; }
+
+    @keyframes card-in {
+      from { opacity: 0; transform: translateY(9px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes cloud-drift { from { transform: translateX(-6px); } to { transform: translateX(12px); } }
+    @keyframes twinkle { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+    @keyframes breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.012); } }
+    @keyframes tilt-head { 0%, 28%, 100% { transform: rotate(0deg); } 58%, 75% { transform: rotate(3deg); } }
+    @keyframes lean-in { 0%, 20%, 100% { transform: rotate(0deg); } 46%, 66% { transform: rotate(-5deg); } }
+    @keyframes blink { 0%, 44%, 48%, 100% { transform: scaleY(1); } 46% { transform: scaleY(0.09); } }
+
+    @media (max-height: 740px) {
+      .story-card { gap: 12px; padding-top: 16px; padding-bottom: 18px; }
+      .scene { width: min(100%, 350px); }
+      h1 { font-size: clamp(27px, 7.4vw, 36px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .story-card, .scene * { animation: none; }
+      .back-link { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <article class="story-card">
+      <nav class="top-nav" aria-label="Навигация по сказкам">
+        <a class="back-link" href="../../">← к сказкам</a>
+      </nav>
+
+      <h1>Трофим Петрович Гризликов</h1>
+      <p class="subtitle">В ходе сложного расследования Трофим Петрович спас троих медвежат. Героический поступок стал возможным только потому, что он следовал правилам!</p>
+
+      <div class="scene">
+        <svg viewBox="0 0 420 440" role="img" aria-labelledby="scene-title" xmlns="http://www.w3.org/2000/svg">
+          <title id="scene-title">Гризли в деловом костюме с галстуком стоит на крыше и держит на руках троих белых медвежат. На поясе видна кобура с пистолетом, за спиной — ночной город и луна.</title>
+          <defs>
+            <linearGradient id="sky" x1="12%" y1="0%" x2="75%" y2="100%">
+              <stop stop-color="#14162f" />
+              <stop offset=".53" stop-color="#494067" />
+              <stop offset="1" stop-color="#956f83" />
+            </linearGradient>
+            <radialGradient id="moon-glow">
+              <stop stop-color="#ffe1a9" stop-opacity=".65" />
+              <stop offset=".46" stop-color="#d9b59e" stop-opacity=".27" />
+              <stop offset="1" stop-color="#d9b59e" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="moon" x1="19%" y1="0%" x2="84%" y2="100%">
+              <stop stop-color="#fff4d3" />
+              <stop offset="1" stop-color="#e9bc88" />
+            </linearGradient>
+            <linearGradient id="roof" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop stop-color="#554660" />
+              <stop offset="1" stop-color="#2d293e" />
+            </linearGradient>
+            <linearGradient id="fur" x1="18%" y1="0%" x2="75%" y2="100%">
+              <stop stop-color="#c18a61" />
+              <stop offset=".48" stop-color="#9a6245" />
+              <stop offset="1" stop-color="#66394a" />
+            </linearGradient>
+            <linearGradient id="muzzle" x1="32%" y1="0%" x2="65%" y2="100%">
+              <stop stop-color="#f1c495" />
+              <stop offset="1" stop-color="#bf835f" />
+            </linearGradient>
+            <linearGradient id="suit" x1="10%" y1="12%" x2="95%" y2="95%">
+              <stop stop-color="#505b75" />
+              <stop offset=".6" stop-color="#323b55" />
+              <stop offset="1" stop-color="#252a43" />
+            </linearGradient>
+            <linearGradient id="lapel" x1="24%" y1="8%" x2="70%" y2="94%">
+              <stop stop-color="#71809a" />
+              <stop offset="1" stop-color="#39425c" />
+            </linearGradient>
+            <linearGradient id="trousers" x1="20%" y1="0%" x2="86%" y2="100%">
+              <stop stop-color="#414a64" />
+              <stop offset="1" stop-color="#22253c" />
+            </linearGradient>
+            <linearGradient id="cub-fur" x1="26%" y1="0%" x2="72%" y2="100%">
+              <stop stop-color="#fffdf0" />
+              <stop offset=".56" stop-color="#f2eef3" />
+              <stop offset="1" stop-color="#bcc1db" />
+            </linearGradient>
+            <pattern id="far-windows" width="27" height="26" patternUnits="userSpaceOnUse">
+              <path d="M6 6h3v6H6z M18 17h3v6h-3z" fill="#f1b681" opacity=".43" />
+              <path d="M18 6h3v6h-3z" fill="#a9a8d2" opacity=".31" />
+            </pattern>
+            <path id="far-skyline" d="M0 198h15v-17h15v37h17v-24h10v-20h24v20h12v18h15v-52h25v-25h21v25h13v47h20v-23h25v-21h14v21h10v34h18v-39h27v-19h15v19h14v34h15v-11h16v-21h32v14h26v-30h21v176H0Z" />
+            <g id="cub-head-form">
+              <g fill="url(#cub-fur)" stroke="#4d455b" stroke-width="2.2">
+                <circle cx="-23" cy="-17" r="10" />
+                <circle cx="23" cy="-17" r="10" />
+                <path d="M-30 -1C-30 -15 -19 -25 -3 -25L1 -28L4 -25C21 -25 31 -14 31 0
+                         C33 13 24 23 5 24H-5C-23 24 -33 14 -30 -1Z" />
+              </g>
+              <path d="M-29 -20Q-26 -26 -19 -23 M18 -23Q25 -27 29 -20" fill="none" stroke="#dcc4d0" stroke-width="2.5" stroke-linecap="round" />
+              <ellipse cx="-20" cy="7" rx="5" ry="3" fill="#e8b5b6" opacity=".68" />
+              <ellipse cx="21" cy="7" rx="5" ry="3" fill="#e8b5b6" opacity=".68" />
+              <ellipse cy="9" rx="13" ry="9.5" fill="#fff9f0" />
+              <path d="M-5 4Q0 1 5 4Q6 6 1 9Q-2 10 -5 6Z" fill="#3c3249" />
+            </g>
+          </defs>
+
+          <!-- Moon and the city beyond the roof. -->
+          <rect width="420" height="440" fill="url(#sky)" />
+          <circle cx="332" cy="80" r="108" fill="url(#moon-glow)" />
+          <circle cx="332" cy="80" r="43" fill="url(#moon)" />
+          <path d="M298 61q13-14 27-10q7 4 2 10t-16 8q-14 1-13-8ZM345 87q8-10 19-3q7 4 3 11q-5 11-16 11q-12-2-6-19Z
+                   M310 102q7-6 16-2q8 3 5 9q-6 6-15 3q-7-2-6-10Z" fill="#c88d83" opacity=".2" />
+          <g class="clouds" fill="#c4a1b4">
+            <path d="M-25 117q60-14 102-4q25 4 71 3q-28 12-80 9q-56-5-93 2Z" opacity=".16" />
+            <path d="M254 122q35-16 74-10q32 4 57-6q28-10 58-7v14q-47 6-81 9q-49 7-108 0Z" opacity=".33" />
+            <path d="M-20 147q54-12 132-1q-38 5-88 7q-23 0-44 6Z" opacity=".18" />
+          </g>
+          <g fill="#fff3cf">
+            <path class="star" d="M88 42l1.4 5l5.1 1.5l-5.1 1.4L88 55l-1.4-5.1l-5.1-1.4l5.1-1.5Z" />
+            <path class="star star-delayed" d="M262 36l1.2 3.4l3.4 1.2l-3.4 1.2l-1.2 3.4l-1.2-3.4l-3.4-1.2l3.4-1.2Z" />
+            <circle cx="33" cy="66" r="1.4" opacity=".72" />
+            <circle cx="134" cy="25" r="1.2" opacity=".63" />
+            <circle cx="201" cy="31" r="1" opacity=".57" />
+            <circle cx="105" cy="91" r="1.2" opacity=".7" />
+            <circle class="star star-delayed" cx="392" cy="38" r="1.7" />
+            <circle cx="380" cy="130" r="1.2" opacity=".7" />
+          </g>
+
+          <use href="#far-skyline" fill="#4b425e" />
+          <use href="#far-skyline" fill="url(#far-windows)" opacity=".72" />
+          <path d="M0 247H19V228H37V236H77V218H106V253H127V241H145V343H0Z" fill="#38334f" />
+          <path d="M282 344V239H305V219H319V176H329V164H343V145H346V164H360V176H375V207H389V234H410V221H420V344Z" fill="#39344f" />
+          <path d="M319 176h11v151h-11z M360 176h15v31h-15z M389 234h21v93h-21z" fill="#746080" opacity=".36" />
+          <path d="M327 176h40 M332 164h25 M319 208h67 M304 239h27 M376 258h44"
+                fill="none" stroke="#a68a9f" stroke-width="1.4" opacity=".55" />
+          <g fill="#e6b48e">
+            <path d="M336 185h4v11h-4z M346 185h5v11h-5z M357 185h4v11h-4z M336 218h4v12h-4z
+                     M358 218h4v12h-4z M375 218h5v12h-5z M346 243h5v12h-5z M358 243h4v12h-4z
+                     M336 269h4v12h-4z M346 292h5v12h-5z M375 269h5v12h-5z M400 268h4v10h-4z
+                     M399 293h5v11h-5z" opacity=".65" />
+            <path d="M6 261h5v9H6z M22 246h4v10h-4z M81 232h4v10h-4z M97 252h5v10h-5z
+                     M96 274h5v9h-5z M16 281h5v9h-5z M126 264h5v10h-5z" opacity=".53" />
+          </g>
+
+          <path d="M13 324V222H29V190H40V153H52V138H65V116H67V138H79V153H91V190H103V222H116V324Z" fill="#29283f" />
+          <path d="M40 153H48V190H40Z M79 153H91V190H79Z M92 193H103V308H92Z" fill="#443950" />
+          <path d="M43 153h45 M32 190h68 M20 222h92 M20 280h93"
+                fill="none" stroke="#87708a" stroke-width="1.5" opacity=".64" />
+          <g fill="#f5c58d">
+            <path d="M59 160h13v18H59z M44 201h5v12h-5z M58 201h5v12h-5z M72 201h5v12h-5z
+                     M43 230h5v12h-5z M58 230h5v12h-5z M85 230h5v12h-5z M29 254h5v12h-5z
+                     M58 254h5v12h-5z M85 290h5v12h-5z M44 290h5v12h-5z" opacity=".77" />
+            <path d="M64 160h2v18h-2z M59 168h13v2H59z" fill="#715466" />
+          </g>
+
+          <!-- Parapet, paving stones and shadows. -->
+          <path d="M0 337L420 331V440H0Z" fill="url(#roof)" />
+          <path d="M0 320L420 315V345L0 351Z" fill="#484057" />
+          <path d="M0 319L420 314V324L0 331Z" fill="#6d5b74" />
+          <path d="M0 319L420 314 M0 332L420 326" fill="none" stroke="#b48c9f" stroke-opacity=".53" stroke-width="1.2" />
+          <path d="M0 371L420 366 M0 409L420 406 M94 350L40 440 M321 347L373 440 M216 347L221 440
+                   M31 333v16 M103 331v16 M323 329v17 M391 327v16"
+                fill="none" stroke="#b29aaa" stroke-width="1.15" opacity=".27" />
+          <path d="M298 385q13-3 42-2q19 1 35-3l-8 5q-14 4-40 3h-34z M42 398q11-3 43-3h19l-6 3q-47 3-56 0Z"
+                fill="#dfb6a6" opacity=".23" />
+          <ellipse cx="210" cy="408" rx="112" ry="14" fill="#201d32" opacity=".54" />
+          <ellipse cx="209" cy="406" rx="88" ry="8" fill="#1d192a" opacity=".49" />
+
+          <!-- The grizzly stands with both feet on the roof. -->
+          <g stroke="#241e30" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M143 311Q170 307 209 323Q241 311 273 311L269 358L275 389
+                     Q253 400 228 391L212 347L207 350L195 391Q171 399 145 389L151 359Z" fill="url(#trousers)" />
+            <path d="M162 346q2 20-5 35 M242 350q1 15 11 32 M204 340q8 3 13 0"
+                  fill="none" stroke="#727992" stroke-width="1.6" opacity=".52" />
+            <path d="M148 384Q167 389 194 387L195 399Q192 409 165 410H137
+                     Q122 410 124 401Q127 391 148 384Z" fill="#322638" />
+            <path d="M231 387Q250 390 272 384Q295 391 297 402Q300 410 285 411H254Q232 409 230 402Z" fill="#322638" />
+            <path d="M126 404q29 5 65-3 M233 403q21 5 62 2" stroke="#886475" stroke-width="1.65" fill="none" />
+            <path d="M137 397q9-4 18-2 M267 394q10-1 17 4" stroke="#ba9095" stroke-width="2" fill="none" opacity=".57" />
+          </g>
+
+          <g class="upper-body" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Jacket, shirt and tie. -->
+            <path d="M171 154Q144 157 125 172Q109 185 106 210Q102 236 111 261L134 285L135 326
+                     Q157 346 193 339Q203 334 211 325Q236 345 265 339L281 331L281 282
+                     Q317 249 313 209Q308 186 290 170Q274 158 247 153Z"
+                  fill="url(#suit)" stroke="#241e32" stroke-width="3" />
+            <path d="M122 183Q109 207 115 235 M299 185Q310 204 306 226 M139 319Q153 329 166 328"
+                  fill="none" stroke="#8a8caa" stroke-width="2" opacity=".63" />
+            <path d="M175 159L244 159L248 176L212 273L172 176Z" fill="#e9dfdc" stroke="#383148" stroke-width="2.1" />
+            <path d="M207 185L218 185L224 229L213 241L201 230Z" fill="#b65363" stroke="#673746" stroke-width="1.9" />
+            <path d="M205 203l14-5 M203 216l17-6 M202 228l21-7" fill="none" stroke="#ec9a82" stroke-width="1.7" opacity=".7" />
+            <path d="M201 175L220 175L223 182L217 192H207L200 183Z" fill="#c96368" stroke="#673746" stroke-width="1.8" />
+            <path d="M177 159Q185 168 206 176L193 192L173 176Z M242 159Q231 169 215 176L230 192L247 175Z"
+                  fill="#fff3e3" stroke="#776678" stroke-width="1.6" />
+            <path d="M173 158L158 170L152 193L169 195L163 205L211 273Q187 215 173 158Z"
+                  fill="url(#lapel)" stroke="#33334b" stroke-width="1.9" />
+            <path d="M247 158L263 171L270 192L253 195L260 204L212 273Q235 210 247 158Z"
+                  fill="url(#lapel)" stroke="#33334b" stroke-width="1.9" />
+            <path d="M154 191L161 174L171 166 M259 173L266 189 M212 270V322 M155 313l26 6 M256 316l17-4"
+                  fill="none" stroke="#a0a0b6" stroke-width="1.6" opacity=".63" />
+            <path d="M274 210l5-9l5 6l6-2l-3 9z" fill="#dba08c" />
+            <path d="M270 213l22 2" fill="none" stroke="#222439" stroke-width="2.9" />
+
+            <!-- Belt. -->
+            <path d="M142 318Q208 334 274 315L273 325Q208 346 143 328Z" fill="#3b2735" stroke="#241e30" stroke-width="2" />
+            <rect x="201" y="327" width="18" height="10" rx="2" fill="#a97863" stroke="#422d3e" stroke-width="1.8" />
+            <path d="M205 331h10v2h-10z" fill="#483143" />
+
+            <!-- Head and the moonlit edge of the fur. -->
+            <g class="grizzly-head">
+              <path d="M156 92Q137 89 131 75Q127 62 137 54Q149 45 162 56Q170 62 172 77Z
+                       M257 78Q259 59 272 52Q287 47 295 60Q303 77 284 88L272 92Z"
+                    fill="url(#fur)" stroke="#352334" stroke-width="3" />
+              <path d="M149 79Q137 73 140 65Q145 56 154 62Q161 66 162 76Z
+                       M268 75Q272 58 282 59Q291 62 287 71Q284 77 277 79Z" fill="#734657" />
+              <path d="M149 88C153 72 175 61 193 61L190 56L207 60L219 55L218 61
+                       C241 60 268 70 277 91C287 108 280 123 283 134L289 141L280 143L284 150L271 153
+                       C261 170 239 180 210 178C183 180 162 170 153 156L140 152L145 146L135 142L143 137
+                       C138 119 138 100 149 88Z"
+                    fill="url(#fur)" stroke="#352334" stroke-width="3" />
+              <path d="M151 98Q155 79 181 72 M168 79l-6 7 M273 63q7-7 14-2 M243 69q28 10 34 32q4 14 1 24
+                       M150 132l-4-6 M157 140l-7-4 M267 147l8-3"
+                    fill="none" stroke="#edb481" stroke-width="2.25" opacity=".7" />
+              <path d="M155 129Q158 118 171 117Q182 116 188 128Q183 138 168 140Q157 140 155 129Z
+                       M238 128Q249 117 262 122Q271 128 268 137Q263 145 246 141Z" fill="#d28b6e" opacity=".32" />
+              <path d="M168 107Q175 99 188 103L198 108 M227 107Q240 98 254 103" fill="none" stroke="#533244" stroke-width="5.3" />
+              <g class="eyes" fill="#ffe8c7" stroke="#4b303c" stroke-width="1.7">
+                <path d="M170 118Q180 109 195 116Q191 127 180 127Q173 126 170 118Z
+                         M230 117Q243 108 254 116Q250 126 240 127Q234 126 230 117Z" />
+                <ellipse cx="185" cy="120" rx="4" ry="5.1" fill="#432d38" stroke="none" />
+                <ellipse cx="244" cy="120" rx="4" ry="5.1" fill="#432d38" stroke="none" />
+                <circle cx="186.1" cy="118.4" r="1.2" fill="#fff2d0" stroke="none" />
+                <circle cx="245.1" cy="118.4" r="1.2" fill="#fff2d0" stroke="none" />
+              </g>
+              <path d="M167 148C169 136 186 129 203 132Q214 126 225 132
+                       C244 129 259 140 256 151C251 165 230 172 210 171C191 172 170 164 167 148Z"
+                    fill="url(#muzzle)" stroke="#814b48" stroke-width="1.9" />
+              <path d="M198 137Q208 129 224 134Q232 138 225 145L217 151Q212 154 207 150L199 144Q195 141 198 137Z"
+                    fill="#3a2837" />
+              <path d="M202 138q8-4 15-2 M214 150v5q12 9 25-1 M214 155q-9 6-18 1"
+                    fill="none" stroke="#794a49" stroke-width="2.1" />
+              <g fill="#a16b59" opacity=".8">
+                <circle cx="187" cy="145" r="1.3" /><circle cx="181" cy="150" r="1.2" />
+                <circle cx="240" cy="143" r="1.3" /><circle cx="245" cy="148" r="1.2" />
+              </g>
+            </g>
+
+            <!-- The three cubs sit between his forearms and his chest. -->
+            <g transform="translate(145 252) rotate(-11)">
+              <path d="M-19 12Q-34 25-25 44Q-21 55 0 56Q24 55 26 37Q30 21 18 13Z"
+                    fill="url(#cub-fur)" stroke="#51475d" stroke-width="2.2" />
+              <path d="M-25 28Q-35 28-33 39Q-32 47-23 44 M13 30Q21 30 20 40"
+                    fill="url(#cub-fur)" stroke="#696079" stroke-width="1.8" />
+              <g class="curious-cub">
+                <use href="#cub-head-form" />
+                <path d="M-19 -4q5-5 10 0 M10 -4q5-5 10-1" fill="none" stroke="#4c3f55" stroke-width="2.2" />
+                <path d="M-7 12Q1 17 8 10Q7 19 0 19Q-6 19-7 12Z" fill="#604354" />
+                <path d="M-3 17q4-4 8-1q-4 4-8 1Z" fill="#d99eaa" />
+              </g>
+            </g>
+
+            <g transform="translate(270 253) rotate(12)">
+              <path d="M-18 13Q-28 19-29 32Q-30 48-10 54Q20 61 28 39Q31 24 17 13Z"
+                    fill="url(#cub-fur)" stroke="#51475d" stroke-width="2.2" />
+              <path d="M-17 29Q-18 38-9 43 M13 33Q25 32 24 40Q22 48 14 48"
+                    fill="url(#cub-fur)" stroke="#696079" stroke-width="1.8" />
+              <use href="#cub-head-form" />
+              <path d="M-19 -4q5 6 11 1 M10 -3q5 5 10-1 M-6 12q6 7 12 0"
+                    fill="none" stroke="#59465b" stroke-width="2.05" />
+            </g>
+
+            <g transform="translate(208 248) scale(1.07)">
+              <path d="M-21 12Q-32 25-25 46Q-19 58 1 59Q24 58 28 43Q33 24 20 13Z"
+                    fill="url(#cub-fur)" stroke="#51475d" stroke-width="2.2" />
+              <ellipse cy="39" rx="17" ry="14" fill="#fff9f0" opacity=".67" />
+              <path d="M-21 28Q-32 26-31 36Q-29 45-19 44Q-14 43-15 38
+                       M21 29Q31 25 31 35Q29 43 21 43Q16 42 17 37"
+                    fill="url(#cub-fur)" stroke="#696079" stroke-width="1.8" />
+              <use href="#cub-head-form" />
+              <g class="eyes cub-eyes" fill="#46394e">
+                <ellipse cx="-11" cy="-5" rx="3.2" ry="4.3" />
+                <ellipse cx="12" cy="-5" rx="3.2" ry="4.3" />
+                <circle cx="-10.4" cy="-6.5" r="1" fill="#fff6e7" />
+                <circle cx="12.6" cy="-6.5" r="1" fill="#fff6e7" />
+              </g>
+              <path d="M0 9v3q-4 5-8 1 M0 12q4 5 8 0" fill="none" stroke="#705568" stroke-width="1.8" />
+            </g>
+
+            <!-- The sleeves and paws overlap the cubs to show the embrace. -->
+            <path d="M108 249C109 267 127 283 149 289L173 293Q181 302 175 317
+                     C147 326 122 316 111 300Q98 281 108 249Z
+                     M311 249C308 270 291 283 269 291L247 295Q239 304 245 318
+                     C272 326 297 314 309 300Q321 281 311 249Z"
+                  fill="url(#suit)" stroke="#292439" stroke-width="2.7" />
+            <path d="M113 268q12 24 43 29 M306 270q-14 23-44 29"
+                  fill="none" stroke="#838ca6" stroke-width="2" opacity=".72" />
+            <path d="M167 293l11-1l4 22l-9 3z M254 293l-11-1l-5 22l10 3z"
+                  fill="#e7d8d5" stroke="#625368" stroke-width="1.7" />
+            <path d="M176 298Q184 286 193 287Q199 288 196 294Q208 291 209 298
+                     Q215 303 206 310Q197 319 182 317Q175 315 176 298Z
+                     M245 299Q237 287 228 289Q223 290 226 295Q214 293 213 299
+                     Q208 306 218 313Q228 321 240 317Q248 315 245 299Z"
+                  fill="url(#fur)" stroke="#513142" stroke-width="2.25" />
+            <path d="M190 305q10-5 16-5 M194 312q7-2 12-6 M231 305q-9-4-16-4 M228 313q-6-3-11-7"
+                  fill="none" stroke="#764652" stroke-width="1.65" />
+            <path d="M180 297q5-5 12-6 M230 293q6 0 10 5" fill="none" stroke="#e3a77e" stroke-width="1.6" />
+            <circle cx="163" cy="308" r="2.1" fill="#ad9aa9" />
+            <circle cx="258" cy="310" r="2.1" fill="#ad9aa9" />
+
+            <!-- The leather holster hangs from the belt at his hip. -->
+            <g transform="translate(279 327) rotate(-9)" stroke="#2e2537" stroke-width="1.9">
+              <path d="M-17 -9L-7 -11L1 12L-11 16Z" fill="#654657" />
+              <path d="M-8 9V-4Q-8 -8 -4 -8H5L8 -12L25 -15Q28 -15 29 -12L31 -6
+                       Q31 -3 27 -2L15 1L10 6L10 12Z" fill="#4a3e4d" />
+              <path d="M12 -9l12-3 M-5 -4h7" fill="none" stroke="#b49d9e" stroke-width="1.7" />
+              <path d="M-10 5Q1 2 13 6L13 31Q10 39 1 42L-8 37L-13 14Q-14 8 -10 5Z" fill="#795063" />
+              <path d="M-8 11Q0 11 8 9L8 29Q7 34 1 37" fill="none" stroke="#b68a91" stroke-width="1.5" />
+              <circle cx="-4" cy="11" r="1.5" fill="#cba379" stroke="none" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <p class="closing-line">Медвежатки теперь в безопасности. Они будут жить у Трофима Петровича, опустошая его запасы красной рыбки.</p>
+    </article>
+  </main>
+</body>
+</html>
